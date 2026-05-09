@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Animeku Ultimate</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#070707;
+color:white;
+overflow-x:hidden;
+}
+
+::-webkit-scrollbar{
+width:5px;
+}
+
+::-webkit-scrollbar-thumb{
+background:cyan;
+border-radius:20px;
+}
+
+#loading{
+position:fixed;
+width:100%;
+height:100vh;
+background:#000;
+display:flex;
+justify-content:center;
+align-items:center;
+z-index:999999;
+}
+
+.loader{
+width:70px;
+height:70px;
+border:7px solid #222;
+border-top:7px solid cyan;
+border-radius:50%;
+animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+100%{
+transform:rotate(360deg);
+}
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#0f1117;
+    color:white;
+    overflow-x:hidden;
+}
+
+section{
+    display:none;
+    padding:20px;
+    padding-bottom:100px;
+}
+
+.active{
+    display:block;
+}
+
+header{
+    width:100%;
+    min-height:65vh;
+    background:
+    linear-gradient(to right,rgba(0,0,0,.85),rgba(0,0,0,.3)),
+    url('https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=2071');
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    align-items:center;
+    padding:40px;
+}
+
+.hero-text{
+    max-width:600px;
+}
+
+.hero-text h1{
+    font-size:55px;
+    margin-bottom:15px;
+}
+
+.hero-text p{
+    color:#ddd;
+    margin-bottom:20px;
+}
+
+.btn{
+    padding:12px 22px;
+    border:none;
+    border-radius:14px;
+    background:#8b5cf6;
+    color:white;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:scale(1.05);
+}
+
+.search-box{
+    margin-top:20px;
+}
+
+.search-box input{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:14px;
+    background:#1d2333;
+    color:white;
+    outline:none;
+}
+
+.title{
+    font-size:28px;
+    margin:25px 0;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:#171c29;
+    border-radius:18px;
+    overflow:hidden;
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-6px);
+}
+
+.card img{
+    width:100%;
+    height:260px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:14px;
+}
+
+.card-title{
+    font-size:18px;
+    margin-bottom:6px;
+}
+
+.card-info{
+    color:#aaa;
+    font-size:14px;
+    margin-bottom:10px;
+}
+
+.bottom-nav{
+    position:fixed;
+    bottom:0;
+    left:0;
+    width:100%;
+    background:#171c29;
+    display:flex;
+    justify-content:space-around;
+    padding:14px 0;
+    border-top:1px solid #2b3247;
+    z-index:999;
+}
+
+.nav-btn{
+    color:#aaa;
+    text-align:center;
+    cursor:pointer;
+    transition:.3s;
+    font-size:14px;
+}
+
+.nav-btn:hover{
+    color:#8b5cf6;
+}
+
+.login-page{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#0f1117;
+}
+
+.login-box{
+    width:340px;
+    background:#171c29;
+    padding:30px;
+    border-radius:20px;
+}
+
+.login-box h2{
+    margin-bottom:20px;
+}
+
+.login-box input{
+    width:100%;
+    padding:14px;
+    margin-bottom:15px;
+    border:none;
+    border-radius:12px;
+    background:#252c40;
+    color:white;
+}
+
+.welcome{
+    margin-top:10px;
+    color:#8b5cf6;
+}
+
+.google-btn{
+    font-weight:700;
+}
+
+.google-btn:hover{
+    transform:scale(1.03);
+}
+
+.anime-player{
+    width:100%;
+    height:220px;
+    border:none;
+    border-radius:18px;
+    margin-top:20px;
+}
+
+.letter-title{
+    margin:30px 0 15px;
+    color:#8b5cf6;
+}
+
+.profile-header{
+    position:relative;
+    width:100%;
+    height:300px;
+    border-radius:0 0 30px 30px;
+    overflow:hidden;
+    background:url('https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=2071');
+    background-size:cover;
+    background-position:center;
+}
+
+.profile-overlay{
+    position:absolute;
+    inset:0;
+    background:linear-gradient(to bottom,
+    rgba(0,0,0,.2),
+    rgba(0,0,0,.85));
+}
+
+.back-btn,
+.setting-btn{
+    position:absolute;
+    z-index:5;
+    top:20px;
+    border:none;
+    background:rgba(0,0,0,.4);
+    color:white;
+    padding:10px 16px;
+    border-radius:14px;
+    backdrop-filter:blur(10px);
+    cursor:pointer;
+}
+
+.back-btn{
+    left:20px;
+}
+
+.setting-btn{
+    right:20px;
+}
+
+.profile-content{
+    position:relative;
+    margin-top:-90px;
+    z-index:10;
+    text-align:center;
+}
+
+.profile-avatar{
+    width:140px;
+    height:140px;
+    border-radius:50%;
+    overflow:hidden;
+    border:5px solid #8b5cf6;
+    margin:auto;
+    background:#1b1f2e;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:55px;
+    font-weight:700;
+    cursor:pointer;
+}
+
+.profile-avatar img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.profile-content h1{
+    margin-top:18px;
+    font-size:34px;
+}
+
+.username-tag{
+    color:#aaa;
+    margin-top:5px;
+}
+
+.profile-badges{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    margin-top:20px;
+    flex-wrap:wrap;
+}
+
+.badge{
+    padding:10px 18px;
+    border-radius:14px;
+    font-size:14px;
+    font-weight:600;
+}
+
+.purple{
+    background:#8b5cf6;
+}
+
+.dark{
+    background:#1b1f2e;
+}
+
+.stats-box{
+    margin-top:25px;
+    background:#171c29;
+    border-radius:24px;
+    padding:20px;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+}
+
+.stat-item h2{
+    color:white;
+    font-size:24px;
+}
+
+.stat-item p{
+    color:#aaa;
+    font-size:13px;
+    margin-top:5px;
+}
+
+.history-box{
+    margin-top:25px;
+    background:#171c29;
+    border-radius:24px;
+    padding:20px;
+    text-align:left;
+}
+
+.history-tabs{
+    display:flex;
+    gap:30px;
+    margin-bottom:25px;
+    color:#aaa;
+}
+
+.active-tab{
+    color:#8b5cf6;
+    border-bottom:3px solid #8b5cf6;
+    padding-bottom:8px;
+}
+
+.history-link{
+    text-decoration:none;
+    color:white;
+}
+
+.history-item{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    margin-bottom:25px;
+    transition:.3s;
+}
+
+.history-item:hover{
+    transform:scale(1.02);
+}
+
+.history-item img{
+    width:75px;
+    height:100px;
+    object-fit:cover;
+    border-radius:16px;
+}
+
+.history-info{
+    flex:1;
+}
+
+.history-info h3{
+    font-size:16px;
+    margin-bottom:5px;
+}
+
+.history-info p{
+    color:#aaa;
+    font-size:13px;
+    margin-bottom:10px;
+}
+
+.watch-bar{
+    width:100%;
+    height:6px;
+    background:#2d3448;
+    border-radius:10px;
+    overflow:hidden;
+}
+
+.watch-fill{
+    height:100%;
+    background:#8b5cf6;
+    border-radius:10px;
+}
+
+@media(max-width:700px){
+
+.hero-text h1{
+    font-size:38px;
+}
+
+.stats-box{
+    grid-template-columns:repeat(2,1fr);
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<div class="login-page" id="loginPage">
+
+<div class="login-box">
+
+<h2>Login GeeAnime</h2>
+
+<input type="text" id="username" placeholder="Username">
+
+<input type="password" id="password" placeholder="Password">
+
+<button class="btn" style="width:100%;margin-bottom:12px;" onclick="login()">
+Masuk
+</button>
+
+<button class="btn google-btn" style="width:100%;background:#fff;color:#111;" onclick="googleLogin()">
+🔵 Login Dengan Google
+</button>
+
+<p class="welcome" id="loginStatus"></p>
+
+<br>
+
+<p style="color:#888;font-size:13px;">
+Akun Demo:<br>
+Gee / 12345
+</p>
+
+</div>
+
+</div>
+
+<div id="app" style="display:none;">
+
+<section id="home" class="active">
+
+<header>
+
+<div class="hero-text">
+
+<h1>GeeAnime</h1>
+
+<p>
+Nonton anime terbaru dengan tampilan modern.
+</p>
+
+<button class="btn" onclick="showPage('anime')">
+Mulai Nonton
+</button>
+
+<div class="search-box">
+<input type="text" id="searchInput" placeholder="Cari anime...">
+</div>
+
+</div>
+
+</header>
+
+<h2 class="title">🔥 Trending Anime</h2>
+
+<div class="grid" id="animeGrid">
+
+<div class="card">
+<img src="https://cdn.myanimelist.net/images/anime/1171/109222.jpg">
+<div class="card-content">
+<div class="card-title">Jujutsu Kaisen</div>
+<div class="card-info">Action • Fantasy</div>
+<button class="btn" onclick="playAnime('https://www.youtube.com/embed/4A_X-Dvl0ws')">Tonton Anime</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://cdn.myanimelist.net/images/anime/1000/110531.jpg">
+<div class="card-content">
+<div class="card-title">Attack On Titan</div>
+<div class="card-info">Dark Fantasy</div>
+<button class="btn" onclick="playAnime('https://www.youtube.com/embed/b9EkMc79ZSU')">Tonton Anime</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://cdn.myanimelist.net/images/anime/1286/99889.jpg">
+<div class="card-content">
+<div class="card-title">Demon Slayer</div>
+<div class="card-info">Adventure</div>
+<button class="btn" onclick="playAnime('https://www.youtube.com/embed/VQGCKyvzIM4')">Tonton Anime</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://cdn.myanimelist.net/images/anime/6/73245.jpg">
+<div class="card-content">
+<div class="card-title">One Piece</div>
+<div class="card-info">Pirate Adventure</div>
+<button class="btn" onclick="playAnime('https://www.youtube.com/embed/MCb13lbVGE0')">Tonton Anime</button>
+</div>
+</div>
+
+</div>
+
+</section>
+
+<section id="anime">
+
+<h2 class="title">🎬 Anime Player</h2>
+
+<iframe
+class="anime-player"
+id="animeFrame"
+src="https://www.youtube.com/embed/4A_X-Dvl0ws"
+allowfullscreen>
+</iframe>
+
+</section>
+
+<section id="profile">
+
+<div class="profile-header">
+
+<button class="back-btn" onclick="showPage('home')">
+←
+</button>
+
+<label for="bgUpload" class="setting-btn">
+⚙ Background
+</label>
+
+<div class="profile-overlay"></div>
+
+</div>
+
+<div class="profile-content">
+
+<label for="profileUpload">
+<div class="profile-avatar" id="avatarBox">
+<span id="avatarLetter">U</span>
+</div>
+</label>
+
+<input type="file" id="profileUpload" accept="image/*" style="display:none">
+<input type="file" id="bgUpload" accept="image/*" style="display:none">
+
+<h1 id="profileName">User</h1>
+
+<p class="username-tag" id="profileUsername">
+@user
+</p>
+
+<div class="profile-badges">
+
+<div class="badge purple">
+👑 Level 0
+</div>
+
+<div class="badge dark">
+∞ Unlimited
+</div>
+
+</div>
+
+<div class="stats-box">
+
+<div class="stat-item">
+<h2 id="watchTime">0</h2>
+<p>Menit Ditonton</p>
+</div>
+
+<div class="stat-item">
+<h2 id="commentCount">0</h2>
+<p>Komentar</p>
+</div>
+
+<div class="stat-item">
+<h2>0</h2>
+<p>History</p>
+</div>
+
+<div class="stat-item">
+<h2>∞</h2>
+<p>Unlimited</p>
+</div>
+
+</div>
+
+<div class="history-box">
+
+<div class="history-tabs">
+<div class="tab-btn">Semua</div>
+<div class="tab-btn">Komentar</div>
+<div class="tab-btn active-tab">Riwayat</div>
+</div>
+
+<a href="#" class="history-link" onclick="playAnime('https://www.youtube.com/embed/4A_X-Dvl0ws')">
+<div class="history-item">
+<img src="https://cdn.myanimelist.net/images/anime/1171/109222.jpg">
+<div class="history-info">
+<h3>Jujutsu Kaisen</h3>
+<p>Episode 5 • Baru saja</p>
+<div class="watch-bar">
+<div class="watch-fill" style="width:100%"></div>
+</div>
+</div>
+</div>
+</a>
+
+<a href="#" class="history-link" onclick="playAnime('https://www.youtube.com/embed/b9EkMc79ZSU')">
+<div class="history-item">
+<img src="https://cdn.myanimelist.net/images/anime/1000/110531.jpg">
+<div class="history-info">
+<h3>Attack On Titan</h3>
+<p>Episode 10 • Baru saja</p>
+<div class="watch-bar">
+<div class="watch-fill" style="width:100%"></div>
+</div>
+</div>
+</div>
+</a>
+
+<a href="#" class="history-link" onclick="playAnime('https://www.youtube.com/embed/VQGCKyvzIM4')">
+<div class="history-item">
+<img src="https://cdn.myanimelist.net/images/anime/1286/99889.jpg">
+<div class="history-info">
+<h3>Demon Slayer</h3>
+<p>Episode 2 • Baru saja</p>
+<div class="watch-bar">
+<div class="watch-fill" style="width:100%"></div>
+</div>
+</div>
+</div>
+</a>
+
+<a href="#" class="history-link" onclick="playAnime('https://www.youtube.com/embed/MCb13lbVGE0')">
+<div class="history-item">
+<img src="https://cdn.myanimelist.net/images/anime/6/73245.jpg">
+<div class="history-info">
+<h3>One Piece</h3>
+<p>Episode 1 • Baru saja</p>
+<div class="watch-bar">
+<div class="watch-fill" style="width:100%"></div>
+</div>
+</div>
+</div>
+</a>
+
+</div>
+
+<br>
+
+<button class="btn" onclick="logout()">
+Logout
+</button>
+
+</div>
+
+</section>
+
+<div class="bottom-nav">
+
+<div class="nav-btn" onclick="showPage('home')">
+🏠<br>Home
+</div>
+
+<div class="nav-btn" onclick="showPage('anime')">
+🎬<br>Anime
+</div>
+
+<div class="nav-btn" onclick="showPage('profile')">
+👤<br>Profil
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+const loginPage=document.getElementById("loginPage");
+const app=document.getElementById("app");
+
+const registeredAccounts=[
+{
+username:"Gee",
+password:"12345"
+}
+];
+
+window.onload=function(){
+
+const savedUser=localStorage.getItem("geeanimeUser");
+
+if(savedUser){
+
+loginPage.style.display="none";
+app.style.display="block";
+
+document.getElementById("profileName").innerText=savedUser;
+
+document.getElementById("profileUsername").innerText=
+"@" + savedUser.toLowerCase();
+
+document.getElementById("avatarLetter").innerText=
+savedUser.charAt(0).toUpperCase();
+
+}
+
+const savedProfile=localStorage.getItem("geeanimeProfile");
+
+if(savedProfile){
+
+document.getElementById("avatarBox").innerHTML=
+`<img src="${savedProfile}">`;
+
+}
+
+const savedBg=localStorage.getItem("geeanimeBg");
+
+if(savedBg){
+
+document.querySelector(".profile-header")
+.style.backgroundImage=
+`linear-gradient(to bottom,rgba(0,0,0,.2),rgba(0,0,0,.8)),url('${savedBg}')`;
+
+}
+
+}
+
+function googleLogin(){
+
+const googleUser="GoogleUser";
+
+localStorage.setItem("geeanimeUser",googleUser);
+
+loginPage.style.display="none";
+app.style.display="block";
+
+document.getElementById("profileName").innerText=googleUser;
+
+document.getElementById("profileUsername").innerText=
+"@googleuser";
+
+document.getElementById("avatarLetter").innerText=
+"G";
+
+}
+
+async function login(){
+
+let username=document.getElementById("username").value;
+let password=document.getElementById("password").value;
+
+try{
+
+const response = await fetch('/login',{
+method:'POST',
+headers:{
+'Content-Type':'application/json'
+},
+body:JSON.stringify({
+username,
+password
+})
+});
+
+const data = await response.json();
+
+if(data.success){
+
+localStorage.setItem("geeanimeUser",data.username);
+
+loginPage.style.display="none";
+app.style.display="block";
+
+document.getElementById("profileName").innerText=data.username;
+
+document.getElementById("profileUsername").innerText=
+"@" + data.username.toLowerCase();
+
+document.getElementById("avatarLetter").innerText=
+data.username.charAt(0).toUpperCase();
+
+}else{
+
+document.getElementById("loginStatus").innerText=
+"Akun tidak terdaftar";
+
+}
+
+}catch(error){
+
+console.log(error);
+
+document.getElementById("loginStatus").innerText=
+"Server Error";
+
+}
+
+}
+
+function logout(){
+
+localStorage.removeItem("geeanimeUser");
+location.reload();
+
+}
+
+function showPage(pageId){
+
+let sections=document.querySelectorAll("section");
+
+sections.forEach(section=>{
+section.classList.remove("active");
+});
+
+document.getElementById(pageId).classList.add("active");
+
+}
+
+function playAnime(link){
+
+showPage('anime');
+
+document.getElementById('animeFrame').src=link;
+
+}
+
+document.getElementById("searchInput")
+.addEventListener("keyup",function(){
+
+let value=this.value.toLowerCase();
+
+let cards=document.querySelectorAll("#animeGrid .card");
+
+cards.forEach(card=>{
+
+let text=card.innerText.toLowerCase();
+
+if(text.includes(value)){
+card.style.display="block";
+}else{
+card.style.display="none";
+}
+
+});
+
+});
+
+const upload=document.getElementById("profileUpload");
+
+upload.addEventListener("change",function(){
+
+const file=this.files[0];
+
+if(file){
+
+const reader=new FileReader();
+
+reader.onload=function(e){
+
+const avatarBox=document.getElementById("avatarBox");
+
+avatarBox.innerHTML=
+`<img src="${e.target.result}">`;
+
+localStorage.setItem(
+"geeanimeProfile",
+e.target.result
+);
+
+}
+
+reader.readAsDataURL(file);
+
+}
+
+});
+
+const bgUpload=document.getElementById("bgUpload");
+
+bgUpload.addEventListener("change",function(){
+
+const file=this.files[0];
+
+if(file){
+
+const reader=new FileReader();
+
+reader.onload=function(e){
+
+const bg=e.target.result;
+
+localStorage.setItem("geeanimeBg",bg);
+
+document.querySelector(".profile-header")
+.style.backgroundImage=
+`linear-gradient(to bottom,rgba(0,0,0,.2),rgba(0,0,0,.8)),url('${bg}')`;
+
+}
+
+reader.readAsDataURL(file);
+
+}
+
+});
+
+</script>
+
+  </body>
+  </html>
